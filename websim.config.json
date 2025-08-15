@@ -1,0 +1,21 @@
+{
+  "database": {
+    "schema": {
+      "title_v1": {
+        "id": { "type": "uuid", "description": "PK" },
+        "text": { "type": "text", "description": "Title text" },
+        "mrbeast_mention": { "type": "boolean", "description": "Whether Mr Beast was detected" },
+        "projected_ctr": { "type": "numeric", "description": "Projected click-through rate %" },
+        "projected_retention": { "type": "numeric", "description": "Projected average retention %" },
+        "projected_virality": { "type": "integer", "description": "Composite virality score 0-100" },
+        "thumbnail_url": { "type": "text", "description": "Optional uploaded thumbnail URL" }
+      },
+      "reaction_v1": {
+        "id": { "type": "text", "description": "user_id-title_id for uniqueness" },
+        "title_id": { "type": "uuid", "description": "FK to title_v1.id" }
+      }
+    },
+    "instructions": "Join public.title_v1 and public.reaction_v1 to compute like counts. User avatars are available at https://images.websim.com/avatar/${user.username}. Avoid storing username; always join public.user."
+  }
+}
+
